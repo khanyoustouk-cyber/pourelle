@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Une lettre pour toi 🥰</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #4a1525;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .carte {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(180, 20, 60, 0.25);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: apparaitre 0.6s ease;
+        }
+
+        @keyframes apparaitre {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .coeur-icone {
+            font-size: 3.5rem;
+            display: inline-block;
+            animation: battement 1.2s infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes battement {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+        }
+
+        h2 {
+            color: #d81b60;
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #5c2a3a;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ffb3c6;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-family: inherit;
+            margin-bottom: 20px;
+            outline: none;
+            transition: border-color 0.3s;
+            background: #fff9fa;
+            color: #4a1525;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #ff1e56;
+        }
+
+        textarea {
+            resize: none;
+            height: 100px;
+        }
+
+        button {
+            background: linear-gradient(45deg, #ff1e56, #ff5e84);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(255, 30, 86, 0.3);
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            margin-top: 15px;
+        }
+
+        .etape {
+            display: none;
+        }
+
+        .etape.active {
+            display: block;
+            animation: apparaitre 0.5s ease;
+        }
+
+        .lettre-finale {
+            background: #fff0f3;
+            padding: 18px;
+            border-radius: 15px;
+            border-left: 4px solid #ff1e56;
+            text-align: left;
+            font-size: 0.98rem;
+            margin-bottom: 15px;
+        }
+
+        .emoji-flottant {
+            position: fixed;
+            bottom: -50px;
+            animation: monter 4s linear forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes monter {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="carte">
+        <div class="coeur-icone">🥰</div>
+
+        <!-- Étape 1 : Son prénom -->
+        <div class="etape active" id="etape1">
+            <h2>Coucou mon cœur ❤️</h2>
+            <p>J'ai préparé ce petit espace rien que pour nous deux. Avant de commencer, écris ton doux prénom :</p>
+            <input type="text" id="prenom" placeholder="Ton prénom...">
+            <button onclick="suivant(1)">Continuer 💕</button>
+        </div>
+
+        <!-- Étape 2 : Notre relation -->
+        <div class="etape" id="etape2">
+            <h2 id="titre2">Dis-moi tout...</h2>
+            <p>Comment tu te sens dans notre relation en ce moment ? Qu'est-ce qui te rend la plus heureuse chez nous ?</p>
+            <textarea id="repRelation" placeholder="Écris avec ton cœur..."></textarea>
+            <button onclick="suivant(2)">Suivant ✨</button>
+        </div>
+
+        <!-- Étape 3 : Ce qu'elle pense de toi -->
+        <div class="etape" id="etape3">
+            <h2>Entre toi et moi 🌹</h2>
+            <p>Qu'est-ce que tu penses vraiment de moi ? Qu'est-ce que tu aimes le plus chez moi ?</p>
+            <textarea id="repMoi" placeholder="Dis-moi la vérité..."></textarea>
+            <button onclick="suivant(3)">Suivant 💖</button>
+        </div>
+
+        <!-- Étape 4 : Ce qu'elle veut changer -->
+        <div class="etape" id="etape4">
+            <h2>Pour aller encore plus loin 💍</h2>
+            <p>S'il y a une chose que tu aimerais changer ou améliorer chez nous pour qu'on soit encore plus forts, ce serait quoi ?</p>
+            <textarea id="repChanger" placeholder="Je t'écoute sans aucun jugement..."></textarea>
+            <button onclick="afficherFinale()">Découvrir mon message ❤️</button>
+        </div>
+
+        <!-- Étape 5 : Déclaration finale + Envoi -->
+        <div class="etape" id="etape5">
+            <h2 id="titreFinal">Je t'aime 🥰</h2>
+            <div class="lettre-finale" id="texteFinal"></div>
+            <button class="btn-whatsapp" onclick="envoyerWhatsApp()">M'envoyer tes réponses sur WhatsApp 💌</button>
+        </div>
+    </div>
+
+    <script>
+        // Mets ton numéro WhatsApp ici avec l'indicatif pays sans le + (ex: 22997000000)
+        // Si tu le laisses vide "", WhatsApp lui demandera juste de choisir ton contact !
+        const MON_NUMERO_WHATSAPP = "";
+
+        function suivant(num) {
+            if (num === 1) {
+                const prenom = document.getElementById("prenom").value.trim();
+                if (!prenom) {
+                    alert("Écris ton joli prénom d'abord 🥰");
+                    return;
+                }
+                document.getElementById("titre2").innerText = "Mon cœur " + prenom + "...";
+            }
+
+            document.getElementById("etape" + num).classList.remove("active");
+            document.getElementById("etape" + (num + 1)).classList.add("active");
+            pluieCoeurs(10);
+        }
+
+        function afficherFinale() {
+            const prenom = document.getElementById("prenom").value.trim();
+            document.getElementById("etape4").classList.remove("active");
+            document.getElementById("etape5").classList.add("active");
+
+            document.getElementById("titreFinal").innerText = "Pour toi, " + prenom + " 🥰❤️";
+            document.getElementById("texteFinal").innerHTML = 
+                "Merci d'avoir pris le temps d'ouvrir ton cœur. Chaque mot que tu viens d'écrire compte énormément pour moi.<br><br>" +
+                "Depuis que tu es dans ma vie, tout a plus de sens. Je veux qu'on grandisse ensemble, qu'on s'écoute toujours et que je continue de te rendre heureuse chaque jour.<br><br>" +
+                "<strong>Je t'aime plus que tout au monde ! 💖✨</strong>";
+
+            pluieCoeurs(40);
+        }
+
+        function envoyerWhatsApp() {
+            const prenom = document.getElementById("prenom").value.trim();
+            const rel = document.getElementById("repRelation").value.trim() || "(Non rempli)";
+            const moi = document.getElementById("repMoi").value.trim() || "(Non rempli)";
+            const chg = document.getElementById("repChanger").value.trim() || "(Non rempli)";
+
+            const message = 
+                "💌 *Réponses de " + prenom + "* 🥰\n\n" +
+                "💕 *Ce que je pense de notre relation :*\n" + rel + "\n\n" +
+                "🌹 *Ce que je pense de toi :*\n" + moi + "\n\n" +
+                "✨ *Ce que j'aimerais améliorer chez nous :*\n" + chg;
+
+            const url = "https://wa.me" + MON_NUMERO_WHATSAPP + "?text=" + encodeURIComponent(message);
+            window.open(url, "_blank");
+        }
+
+        function creerEmoji() {
+            const emojis = ["🥰", "❤️", "💖", "💕", "🌹", "✨"];
+            const emoji = document.createElement("div");
+            emoji.classList.add("emoji-flottant");
+            emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + "vw";
+            emoji.style.fontSize = (Math.random() * 18 + 18) + "px";
+            document.body.appendChild(emoji);
+            setTimeout(() => emoji.remove(), 4000);
+        }
+
+        function pluieCoeurs(nombre) {
+            for (let i = 0; i < nombre; i++) {
+                setTimeout(creerEmoji, i * 80);
+            }
+        }
+
+        setInterval(creerEmoji, 900);
+    </script>
+
+</body>
+</html>
